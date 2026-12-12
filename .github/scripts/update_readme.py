@@ -14,6 +14,7 @@ import sys
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -48,7 +49,11 @@ TAG_TO_PATTERN = [
 LANGS = {".py": "Python", ".ts": "TypeScript", ".js": "JavaScript", ".java": "Java",
          ".cpp": "C++", ".cs": "C#", ".go": "Go", ".rs": "Rust", ".kt": "Kotlin",
          ".swift": "Swift", ".sql": "SQL", ".c": "C", ".rb": "Ruby"}
-DIFF_COLOR = {"Easy": "00b8a3", "Medium": "ffc01e", "Hard": "ff375f"}
+DIFF_STYLE = {  # icon, colour
+    "Easy": ("ri:LuSignalLow", "0b8a7c"),
+    "Medium": ("ri:LuSignalMedium", "a16207"),
+    "Hard": ("ri:LuSignalHigh", "d11a45"),
+}
 
 GQL = "query q($s:String!){question(titleSlug:$s){questionFrontendId title difficulty topicTags{name}}}"
 
@@ -96,9 +101,16 @@ def bar(done, total, width=10):
     return "█" * filled + "░" * (width - filled)
 
 
-def badge(label, value, color):
-    esc = lambda s: str(s).replace("-", "--").replace("_", "__").replace(" ", "%20")
-    return f"![{label}](https://img.shields.io/badge/{esc(label)}-{esc(value)}-{color}?style=for-the-badge)"
+def badge(label, value, icon, color="3f3f46"):
+    """Two-tone shieldcn badge. The colour is always set: shieldcn reads a bare "108" as a hex colour."""
+    esc = lambda s: quote(str(s).replace("-", "--").replace("_", "__"), safe="")
+
+    def url(mode, label_bg, label_text):
+        return (f"https://shieldcn.dev/badge/{esc(label)}-{esc(value)}-{color}.svg?variant=secondary&amp;split=true"
+                f"&amp;mode={mode}&amp;logo={icon}&amp;labelColor={label_bg}&amp;labelTextColor={label_text}&amp;valueColor=ffffff")
+
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{url("dark", "27272a", "b5b5b7")}">'
+            f'<img src="{url("light", "f4f4f5", "5f5f61")}" alt="{label}: {value}"></picture>')
 
 
 def main():
@@ -145,9 +157,9 @@ def main():
     langs = Counter(LANGS[f.suffix] for f in files if f.suffix in LANGS)
 
     lines = [
-        " ".join([badge("Solved", sum(diff.values()), "2ea043"),
-                  *(badge(d, diff[d], DIFF_COLOR[d]) for d in ("Easy", "Medium", "Hard")),
-                  badge("NeetCode 150", f"{sum(nc150.values())}/{sum(nc150_total.values())}", "7c3aed")]),
+        " ".join([badge("Solved", sum(diff.values()), "ri:LuCircleCheck"),
+                  *(badge(d, diff[d], *DIFF_STYLE[d]) for d in ("Easy", "Medium", "Hard")),
+                  badge("NeetCode 150", f"{sum(nc150.values())}/{sum(nc150_total.values())}", "ri:LuTarget")]),
         "",
         "| Topic | Solved | Easy | Medium | Hard | NeetCode 150 |",
         "|---|:-:|:-:|:-:|:-:|---|",
