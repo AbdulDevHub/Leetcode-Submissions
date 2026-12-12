@@ -1,22 +1,22 @@
-<div align="center">
+# 💡 LeetCode & NeetCode Solutions
 
-<img src=".github/assets/banner.jpg" alt="LeetCode-Submissions: NeetCode.io and LeetCode.com solutions synced to GitHub" width="100%" />
+<img src=".github/assets/banner.jpg" alt="LeetCode-Submissions: NeetCode.io and LeetCode.com solutions synced to GitHub" width="100%">
 
-# LeetCode & NeetCode Solutions
-
-**Every problem I've solved on [NeetCode.io](https://neetcode.io) and [LeetCode](https://leetcode.com/u/HelionImperion/), synced here automatically.**
-
-<a href="https://leetcode.com/u/HelionImperion/"><img src="https://leetcard.jacoblin.cool/HelionImperion?theme=dark&font=Fira%20Code&ext=heatmap" alt="LeetCode stats for HelionImperion" /></a>
-
-![Last commit](https://img.shields.io/github/last-commit/AbdulDevHub/Leetcode-Submissions?style=flat-square&label=last%20solved)
-![Top language](https://img.shields.io/github/languages/top/AbdulDevHub/Leetcode-Submissions?style=flat-square)
-[![Stats](https://img.shields.io/github/actions/workflow/status/AbdulDevHub/Leetcode-Submissions/update-readme.yml?style=flat-square&label=stats)](../../actions/workflows/update-readme.yml)
-
-</div>
+![Last Solved](https://img.shields.io/github/last-commit/AbdulDevHub/Leetcode-Submissions?label=last%20solved&style=for-the-badge)
+![Top Language](https://img.shields.io/github/languages/top/AbdulDevHub/Leetcode-Submissions?style=for-the-badge)
+[![Stats](https://img.shields.io/github/actions/workflow/status/AbdulDevHub/Leetcode-Submissions/update-readme.yml?label=stats&style=for-the-badge)](https://github.com/AbdulDevHub/Leetcode-Submissions/actions/workflows/update-readme.yml)
 
 ---
 
-## 📊 Progress by topic
+## 🧭 Project Overview
+
+Every problem I've solved on [NeetCode.io](https://neetcode.io) and [LeetCode](https://leetcode.com/u/HelionImperion/), synced here automatically.
+
+<a href="https://leetcode.com/u/HelionImperion/"><img src="https://leetcard.jacoblin.cool/HelionImperion?theme=dark&font=Fira%20Code&ext=heatmap" alt="LeetCode stats for HelionImperion" /></a>
+
+---
+
+## 📈 Progress by Topic
 
 Topics follow the [NeetCode roadmap](https://neetcode.io/roadmap). This section rebuilds itself whenever new solutions land.
 
@@ -43,7 +43,7 @@ Topics follow the [NeetCode roadmap](https://neetcode.io/roadmap). This section 
 
 ---
 
-## ⚙️ How it stays in sync
+## ⚙️ How It Works
 
 | Source | How | When |
 |---|---|---|
@@ -51,22 +51,9 @@ Topics follow the [NeetCode roadmap](https://neetcode.io/roadmap). This section 
 | **LeetCode.com** | [`leetcode-sync`](https://github.com/joshcai/leetcode-sync) GitHub Action pulls the latest accepted solution per problem | 1st of every month, 08:00 UTC (or run it manually from **Actions**) |
 | **This README** | A small Python script counts solutions by topic and difficulty | After every push and every LeetCode sync |
 
-## 📁 Repository layout
-
-```
-Leetcode-Submissions/
-├── Data Structures & Algorithms/      ← NeetCode solutions
-│   └── <problem>/submission-<n>.<ext> ← every submission, oldest first
-├── LeetCode-Problems/                 ← LeetCode solutions
-│   └── <id>-<problem>/                ← problem statement + latest accepted solution
-└── .github/
-    ├── workflows/                     ← LeetCode sync + README stats
-    └── scripts/update_readme.py       ← builds the progress table
-```
-
 ---
 
-## 🔑 Fixing the LeetCode sync
+## 🔑 Fixing the LeetCode Sync
 
 If the **Sync LeetCode** action fails with this error, the LeetCode login cookies have expired (they last a few weeks):
 
@@ -98,6 +85,23 @@ NeetCode renames some problems (for example `two-integer-sum` is LeetCode's `two
 
 ---
 
-<div align="center">
-<sub>NeetCode sync by <a href="https://neetcode.io">NeetCode GitHub Integration</a> · LeetCode sync by <a href="https://github.com/joshcai/leetcode-sync">leetcode-sync</a> · Stats card by <a href="https://github.com/JacobLinCool/LeetCode-Stats-Card">LeetCode-Stats-Card</a></sub>
-</div>
+## 🙏 Credits
+
+- NeetCode sync by <a href="https://neetcode.io">NeetCode GitHub Integration</a>
+- LeetCode sync by <a href="https://github.com/joshcai/leetcode-sync">leetcode-sync</a>
+- Stats card by <a href="https://github.com/JacobLinCool/LeetCode-Stats-Card">LeetCode-Stats-Card</a>
+
+---
+
+## 📁 Project Structure
+
+```
+Leetcode-Submissions/
+├── Data Structures & Algorithms/      ← NeetCode solutions
+│   └── <problem>/submission-<n>.<ext> ← every submission, oldest first
+├── LeetCode-Problems/                 ← LeetCode solutions
+│   └── <id>-<problem>/                ← problem statement + latest accepted solution
+└── .github/
+    ├── workflows/                     ← LeetCode sync + README stats
+    └── scripts/update_readme.py       ← builds the progress table
+```
